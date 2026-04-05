@@ -1,0 +1,73 @@
+Документация по Python
+
+1.  Чистые функции (Pure Functions)
+
+Чистая функция — это функция, которая: - Возвращает одинаковый результат
+при одинаковых входных данных - Не имеет побочных эффектов (не изменяет
+внешние переменные, файлы и т.д.)
+
+Пример:
+
+def add(a, b): return a + b
+
+print(add(2, 3)) # 5
+
+Пример НЕчистой функции:
+
+x = 10
+
+def add_to_x(a): return x + a # зависит от внешней переменной
+
+2.  Генераторы (Generators)
+
+Генераторы — это функции, которые возвращают значения по одному с
+помощью yield.
+
+Пример:
+
+def fibonacci(n): a, b = 0, 1 for _ in range(n): yield a a, b = b, a + b
+
+for num in fibonacci(5): print(num) # 0 1 1 2 3
+
+3.  Замыкания (Closures)
+
+Замыкание — это функция, которая запоминает переменные из внешней
+области.
+
+Пример:
+
+def outer(x): def inner(y): return x + y return inner
+
+add5 = outer(5) print(add5(3)) # 8
+
+4.  Декораторы (Decorators)
+
+Декораторы — это функции, которые изменяют поведение других функций.
+
+Пример:
+
+def my_decorator(func): def wrapper(): print(“До выполнения функции”)
+func() print(“После выполнения функции”) return wrapper
+
+@my_decorator def say_hello(): print(“Hello!”)
+
+say_hello()
+
+5.  Функции как объекты первого класса (First-class objects)
+
+В Python функции можно: - Передавать как аргументы - Возвращать из
+функций - Присваивать переменным
+
+Пример:
+
+def greet(name): return f”Hello, {name}”
+
+def call_function(func, value): return func(value)
+
+print(call_function(greet, “Rauf”)) # Hello, Rauf
+
+Пример с возвратом функции:
+
+def multiplier(x): def multiply(y): return x * y return multiply
+
+times2 = multiplier(2) print(times2(5)) # 10
